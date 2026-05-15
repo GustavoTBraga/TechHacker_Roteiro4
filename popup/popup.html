@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Monitor de Rastreamento</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Monitor de Rastreamento</h1>
+    <div id="domain" class="domain">—</div>
+  </header>
+
+  <section class="score-card">
+    <div>
+      <div class="score-label">Privacy Score</div>
+      <div id="score" class="score">--</div>
+    </div>
+    <div id="grade" class="grade">—</div>
+  </section>
+
+  <section>
+    <h2>Domínios de terceira parte</h2>
+    <div class="metric"><span id="thirdPartyCount">0</span> contatados</div>
+    <ul id="thirdPartyList" class="list"></ul>
+  </section>
+
+  <section>
+    <h2>Cookies</h2>
+    <div class="grid">
+      <div><span class="label">1ª parte:</span> <span id="cookieFirst">0</span></div>
+      <div><span class="label">3ª parte:</span> <span id="cookieThird">0</span></div>
+      <div><span class="label">Sessão:</span> <span id="cookieSession">0</span></div>
+      <div><span class="label">Persistentes:</span> <span id="cookiePersistent">0</span></div>
+    </div>
+    <div class="metric" style="margin-top:6px;">
+      Supercookies (ETag): <span id="superCount">0</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Web Storage</h2>
+    <ul id="storageList" class="list"></ul>
+  </section>
+
+  <section>
+    <h2>Fingerprinting</h2>
+    <ul id="fpList" class="list"></ul>
+  </section>
+
+  <section>
+    <h2>Alertas de hijacking</h2>
+    <ul id="hijackList" class="list"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

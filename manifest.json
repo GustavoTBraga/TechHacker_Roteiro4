@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "Monitor de Rastreamento",
+  "version": "1.0",
+  "description": "Detecta domínios de terceira parte, cookies, fingerprinting e uso de Web Storage.",
+  "permissions": [
+    "webRequest",
+    "webNavigation",
+    "cookies",
+    "storage",
+    "tabs",
+    "activeTab",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content_script.js"],
+    "run_at": "document_start",
+    "all_frames": true
+  }],
+  "web_accessible_resources": ["injected.js"],
+  "browser_action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    },
+    "default_title": "Monitor de Rastreamento"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "monitor_rastreamento@insper.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}
